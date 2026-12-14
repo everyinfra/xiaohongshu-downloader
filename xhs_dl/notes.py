@@ -48,8 +48,8 @@ def is_complete(folder: Path) -> bool:
 
 
 def add_jpgs(folder: Path) -> None:
-    for src in sorted(folder.glob("*.heif")):
-        if not src.with_suffix(".jpg").exists():
+    for src in sorted(folder.iterdir()):
+        if src.suffix in (".heif", ".webp") and not src.with_suffix(".jpg").exists():
             files.to_jpg(src)
 
 
@@ -86,8 +86,8 @@ def _images(note: dict, folder: Path) -> list[Path]:
     def one(item):
         stem = folder / f"{item[0]:0{width}d}"
         done = [p for p in folder.glob(stem.name + ".*") if p.suffix != ".part"]
-        heif = [p for p in done if p.suffix == ".heif"]
-        return (heif or done)[0] if done else files.fetch(item[1], stem)
+        original = [p for p in done if p.suffix != ".jpg"]  # a JPG next to another format is the --jpg copy
+        return (original or done)[0] if done else files.fetch(item[1], stem)
 
     with ThreadPoolExecutor(IMAGE_WORKERS) as pool:
         return list(pool.map(one, enumerate(urls, 1)))

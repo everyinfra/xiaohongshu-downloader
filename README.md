@@ -43,7 +43,7 @@ xhs-dl download -i links.txt -o camping --workers 4
 
 ## JPG copies
 
-Xiaohongshu serves some images as HEIF and some as JPG. Files are saved as they arrive. To get a JPG copy of the HEIF ones, install the extra and add `--jpg`:
+Xiaohongshu images come as JPG, HEIF or WebP. Files are saved as they arrive. To get a JPG copy of the HEIF and WebP ones, install the extra and add `--jpg`:
 
 ```bash
 pipx install --force "xiaohongshu-downloader[jpg] @ git+https://github.com/everyinfra/xiaohongshu-downloader"
@@ -86,7 +86,7 @@ xhs-dl download https://www.xiaohongshu.com/explore/6b08f520000000002a01ebb4
 - 批量下载：把链接一行一条写进 `links.txt`，运行 `xhs-dl download -i links.txt -o camping`。默认同时下 4 条。
 - 中断了就重跑同一条命令。下完的会跳过，不再调用；没下完的视频接着下。
 - 没下成的写在 `failed.txt`，带原因，运行 `xhs-dl download -i camping/failed.txt -o camping` 重试。
-- 小红书的图片有的是 HEIF，有的是 JPG，按原样保存。要把 HEIF 另存一份 JPG，先装 `pipx install --force "xiaohongshu-downloader[jpg] @ git+https://github.com/everyinfra/xiaohongshu-downloader"`，再加 `--jpg`。
+- 小红书的图片有 JPG、HEIF、WebP 三种格式，按原样保存。要把 HEIF 和 WebP 另存一份 JPG，先装 `pipx install --force "xiaohongshu-downloader[jpg] @ git+https://github.com/everyinfra/xiaohongshu-downloader"`，再加 `--jpg`。
 - 一条笔记通常要等 10 到 40 秒。
 - 调用失败不扣费。笔记已删除或不公开、笔记没有评论，属于查到了结果，照常计一次。
 - 只能读公开笔记。下载的内容怎么用，请先确认你有权使用。

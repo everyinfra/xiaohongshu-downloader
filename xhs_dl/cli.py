@@ -33,7 +33,7 @@ def parser() -> argparse.ArgumentParser:
 
     save = argparse.ArgumentParser(add_help=False)
     save.add_argument("-o", "--out", default="xiaohongshu-downloader", help="folder for downloads (default: %(default)s)")
-    save.add_argument("--jpg", action="store_true", help="also save a JPG copy of HEIF images (needs the jpg extra)")
+    save.add_argument("--jpg", action="store_true", help="also save a JPG copy of HEIF and WebP images (needs the jpg extra)")
     save.add_argument("--workers", type=positive, default=4, help="notes downloaded at the same time (default: %(default)s)")
 
     table = argparse.ArgumentParser(add_help=False)

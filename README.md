@@ -1,77 +1,18 @@
-# Xiaohongshu (RedNote) Downloader
-
-Download Xiaohongshu / RedNote notes with their full-size images or video, text and counts. Export search results, comments and creator posts to CSV. No Xiaohongshu account, no cookie, no browser.
-
-[**Get an API key**](https://everyinfra.com/app?utm_source=github&utm_medium=tool_repo&utm_campaign=xiaohongshu-downloader&utm_content=en_top_key#keys) · [中文](#中文) · [Prices and trial credit](https://everyinfra.com/en/pricing?utm_source=github&utm_medium=tool_repo&utm_campaign=xiaohongshu-downloader&utm_content=en_top_pricing)
-
-```bash
-pipx install git+https://github.com/everyinfra/xiaohongshu-downloader
-export EVERYINFRA_API_KEY=<your API key>
-xhs-dl download https://www.xiaohongshu.com/explore/6b08f520000000002a01ebb4
-```
-
-![xhs-dl saves a 16-image note, then a 28-minute video](docs/demo.gif)
-
-<sub>Output of real runs, with the waiting time cut. One note usually takes 10 to 40 seconds.</sub>
-
-## What you can do
-
-| Command | What you get | Calls |
-|---|---|---|
-| `xhs-dl download LINK...` | A folder per note: every image in order or `video.mp4`, plus `note.json` | 1 per image note, 2 per video note |
-| `xhs-dl search KEYWORD --pages 3 --csv out.csv` | Notes with title, text, likes, saves, comments, author and link | 1 per page, up to 20 notes |
-| `xhs-dl comments LINK --pages 5 --csv out.csv` | Comments with likes, time, region and author | 1 per page, up to 15 comments |
-| `xhs-dl user PROFILE_LINK --pages 2 --csv out.csv` | A creator's notes, with the follower count printed first | 1, plus 1 per page of about 20 notes |
-
-One call costs $0.0056 ($5.56 per 1,000). Every command prints how many calls it made and what they cost.
-
-- `search` and `user` also take `--download` to save every note they find.
-- `--json out.json` writes the rows as JSON. CSV files open in Excel without garbled Chinese.
-- `search --sort` takes `relevance`, `newest` or `most_liked`.
-
-## Many notes at once
-
-Put one link per line in a file:
-
-```bash
-xhs-dl download -i links.txt -o camping --workers 4
-```
-
-- Notes that are already saved are skipped without a call, so you can stop and run the same command again. A half-finished video continues where it stopped.
-- Notes that fail are listed in `camping/failed.txt` with the reason. Run them again with `xhs-dl download -i camping/failed.txt -o camping`.
-- Links can be `/explore/` links, `/discovery/item/` links, share short links or note IDs. Keep the parameters after `?` when a link has them.
-
-## JPG copies
-
-Xiaohongshu images come as JPG, HEIF or WebP. Files are saved as they arrive. To get a JPG copy of the HEIF and WebP ones, install the extra and add `--jpg`:
-
-```bash
-pipx install --force "xiaohongshu-downloader[jpg] @ git+https://github.com/everyinfra/xiaohongshu-downloader"
-xhs-dl download LINK --jpg
-```
-
-## What is in note.json
-
-Title, full text, likes, saves, comments, shares, publish time, region, author, tags, whether it is a brand cooperation note, and the list of saved files. All fields are in the [Xiaohongshu API reference](https://everyinfra.com/en/xiaohongshu-api?utm_source=github&utm_medium=tool_repo&utm_campaign=xiaohongshu-downloader&utm_content=en_fields).
-
-## Good to know
-
-- This tool is a client. Reading Xiaohongshu happens on EveryInfra's servers, which is why you need an API key and not a login.
-- Failed calls are not charged. A note that was deleted or is private, and a note with no comments, are valid answers and do count as a call.
-- It reads public notes only. Check that you have the right to reuse what you download.
-- Python 3.9 or later. No other packages are needed unless you use `--jpg`.
-
-## 中文
+# 小红书下载工具（Xiaohongshu / RedNote Downloader）
 
 小红书笔记下载和采集：给链接存大图、视频和正文，给关键词或博主批量导出 CSV。不用小红书账号、不用 Cookie、不开浏览器。
 
-[**获取 API Key**](https://everyinfra.com/app?utm_source=github&utm_medium=tool_repo&utm_campaign=xiaohongshu-downloader&utm_content=zh_top_key#keys) · [价格和试用额度](https://everyinfra.com/pricing?utm_source=github&utm_medium=tool_repo&utm_campaign=xiaohongshu-downloader&utm_content=zh_top_pricing)
+[English](#english) · [**获取 API Key**](https://everyinfra.com/app?utm_source=github&utm_medium=tool_repo&utm_campaign=xiaohongshu-downloader&utm_content=zh_top_key#keys) · [价格和试用额度](https://everyinfra.com/pricing?utm_source=github&utm_medium=tool_repo&utm_campaign=xiaohongshu-downloader&utm_content=zh_top_pricing)
 
 ```bash
 pipx install git+https://github.com/everyinfra/xiaohongshu-downloader
 export EVERYINFRA_API_KEY=<你的 API Key>
 xhs-dl download https://www.xiaohongshu.com/explore/6b08f520000000002a01ebb4
 ```
+
+![xhs-dl 先存一条 16 张图的笔记，再存一条 28 分钟的视频](docs/demo.gif)
+
+<sub>真实运行的输出，等待时间剪掉了。</sub>
 
 | 命令 | 得到什么 | 调用次数 |
 |---|---|---|
@@ -92,6 +33,65 @@ xhs-dl download https://www.xiaohongshu.com/explore/6b08f520000000002a01ebb4
 - 只能读公开笔记。下载的内容怎么用，请先确认你有权使用。
 
 全部字段和参数见[小红书 API 文档](https://everyinfra.com/xiaohongshu-api?utm_source=github&utm_medium=tool_repo&utm_campaign=xiaohongshu-downloader&utm_content=zh_fields)。
+
+## English
+
+Download Xiaohongshu / RedNote notes with their full-size images or video, text and counts. Export search results, comments and creator posts to CSV. No Xiaohongshu account, no cookie, no browser.
+
+[**Get an API key**](https://everyinfra.com/app?utm_source=github&utm_medium=tool_repo&utm_campaign=xiaohongshu-downloader&utm_content=en_top_key#keys) · [Prices and trial credit](https://everyinfra.com/en/pricing?utm_source=github&utm_medium=tool_repo&utm_campaign=xiaohongshu-downloader&utm_content=en_top_pricing)
+
+```bash
+pipx install git+https://github.com/everyinfra/xiaohongshu-downloader
+export EVERYINFRA_API_KEY=<your API key>
+xhs-dl download https://www.xiaohongshu.com/explore/6b08f520000000002a01ebb4
+```
+
+### What you can do
+
+| Command | What you get | Calls |
+|---|---|---|
+| `xhs-dl download LINK...` | A folder per note: every image in order or `video.mp4`, plus `note.json` | 1 per image note, 2 per video note |
+| `xhs-dl search KEYWORD --pages 3 --csv out.csv` | Notes with title, text, likes, saves, comments, author and link | 1 per page, up to 20 notes |
+| `xhs-dl comments LINK --pages 5 --csv out.csv` | Comments with likes, time, region and author | 1 per page, up to 15 comments |
+| `xhs-dl user PROFILE_LINK --pages 2 --csv out.csv` | A creator's notes, with the follower count printed first | 1, plus 1 per page of about 20 notes |
+
+One call costs $0.0056 ($5.56 per 1,000). Every command prints how many calls it made and what they cost.
+
+- `search` and `user` also take `--download` to save every note they find.
+- `--json out.json` writes the rows as JSON. CSV files open in Excel without garbled Chinese.
+- `search --sort` takes `relevance`, `newest` or `most_liked`.
+
+### Many notes at once
+
+Put one link per line in a file:
+
+```bash
+xhs-dl download -i links.txt -o camping --workers 4
+```
+
+- Notes that are already saved are skipped without a call, so you can stop and run the same command again. A half-finished video continues where it stopped.
+- Notes that fail are listed in `camping/failed.txt` with the reason. Run them again with `xhs-dl download -i camping/failed.txt -o camping`.
+- Links can be `/explore/` links, `/discovery/item/` links, share short links or note IDs. Keep the parameters after `?` when a link has them.
+
+### JPG copies
+
+Xiaohongshu images come as JPG, HEIF or WebP. Files are saved as they arrive. To get a JPG copy of the HEIF and WebP ones, install the extra and add `--jpg`:
+
+```bash
+pipx install --force "xiaohongshu-downloader[jpg] @ git+https://github.com/everyinfra/xiaohongshu-downloader"
+xhs-dl download LINK --jpg
+```
+
+### What is in note.json
+
+Title, full text, likes, saves, comments, shares, publish time, region, author, tags, whether it is a brand cooperation note, and the list of saved files. All fields are in the [Xiaohongshu API reference](https://everyinfra.com/en/xiaohongshu-api?utm_source=github&utm_medium=tool_repo&utm_campaign=xiaohongshu-downloader&utm_content=en_fields).
+
+### Good to know
+
+- This tool is a client. Reading Xiaohongshu happens on EveryInfra's servers, which is why you need an API key and not a login.
+- Failed calls are not charged. A note that was deleted or is private, and a note with no comments, are valid answers and do count as a call.
+- It reads public notes only. Check that you have the right to reuse what you download.
+- Python 3.9 or later. No other packages are needed unless you use `--jpg`.
 
 ## License
 

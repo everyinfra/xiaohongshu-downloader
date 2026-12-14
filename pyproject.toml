@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "xiaohongshu-downloader"
+description = "Download Xiaohongshu (RedNote) notes, images and videos, and export search results, comments and creator posts to CSV"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "EveryInfra" }]
+keywords = ["xiaohongshu", "rednote", "xhs", "downloader", "scraper", "小红书", "小红书下载"]
+dependencies = []
+dynamic = ["version"]
+
+[project.optional-dependencies]
+jpg = ["pillow-heif>=0.16", "pillow>=10"]
+
+[project.urls]
+Homepage = "https://everyinfra.com/en/xiaohongshu-api?utm_source=github&utm_medium=tool_repo&utm_campaign=xiaohongshu-downloader&utm_content=package"
+Source = "https://github.com/everyinfra/xiaohongshu-downloader"
+
+[project.scripts]
+xhs-dl = "xhs_dl.cli:main"
+
+[tool.setuptools]
+packages = ["xhs_dl"]
+
+[tool.setuptools.dynamic]
+version = { attr = "xhs_dl.__version__" }

@@ -7,3 +7,4 @@ dist/
 /xiaohongshu-downloader/
 failed.txt
 *.csv
+uv.lock

@@ -2,7 +2,7 @@
 
 Download Xiaohongshu / RedNote notes with their full-size images or video, text and counts. Export search results, comments and creator posts to CSV. No Xiaohongshu account, no cookie, no browser.
 
-[**Get an API key**](https://everyinfra.com/app?utm_source=github&utm_medium=tool_repo&utm_campaign=xiaohongshu-downloader&utm_content=en_top_key#keys) · [中文](#中文) · $1 free trial for new accounts, about 180 calls
+[**Get an API key**](https://everyinfra.com/app?utm_source=github&utm_medium=tool_repo&utm_campaign=xiaohongshu-downloader&utm_content=en_top_key#keys) · [中文](#中文) · [Prices and trial credit](https://everyinfra.com/en/pricing?utm_source=github&utm_medium=tool_repo&utm_campaign=xiaohongshu-downloader&utm_content=en_top_pricing)
 
 ```bash
 pipx install git+https://github.com/everyinfra/xiaohongshu-downloader
@@ -65,7 +65,7 @@ Title, full text, likes, saves, comments, shares, publish time, region, author, 
 
 小红书笔记下载和采集：给链接存大图、视频和正文，给关键词或博主批量导出 CSV。不用小红书账号、不用 Cookie、不开浏览器。
 
-[**获取 API Key**](https://everyinfra.com/app?utm_source=github&utm_medium=tool_repo&utm_campaign=xiaohongshu-downloader&utm_content=zh_top_key#keys) · 新账号送 $1 试用额度，约 180 次调用
+[**获取 API Key**](https://everyinfra.com/app?utm_source=github&utm_medium=tool_repo&utm_campaign=xiaohongshu-downloader&utm_content=zh_top_key#keys) · [价格和试用额度](https://everyinfra.com/pricing?utm_source=github&utm_medium=tool_repo&utm_campaign=xiaohongshu-downloader&utm_content=zh_top_pricing)
 
 ```bash
 pipx install git+https://github.com/everyinfra/xiaohongshu-downloader
